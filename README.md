@@ -25,5 +25,6 @@ git checkout -b objectif-1/<prénom>-<tâche>
 
 ## Aide
 Posez vos questions à votre Team Lead, puis à la formation (contact@tamboai.co).
-- T e s t   G i t :  David TJOMB  
- 
+- Test Git : Dieudonne ZONGO
+- Test Git : Orlando DINANG KWAYEP CHIMEU
+- Test Git : David TJOMB
