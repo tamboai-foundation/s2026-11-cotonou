@@ -32,3 +32,4 @@ npm run sync:core
 - Règles TModeler web : `TextField` / `BoolField` avec `.default(...)` ; nom de base = nom + version (`DB_VERSION` dans `NGomaCore.kt`, l'incrémenter repart d'une base vide).
 - Test Git : Stephane AMAVI
 - Test Git : Ezechiel TCHEHOUNDJE
+- Test Git : Haidara Mamadou
