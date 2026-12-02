@@ -29,3 +29,4 @@ Posez vos questions à votre Team Lead, puis à la formation (contact@tamboai.co
 - Test Git : Orlando DINANG KWAYEP CHIMEU
 - Test Git : Anderson OUATTARA
 - Test Git : David TJOMB
+- Test Git : Abdoul Karim Osseni
