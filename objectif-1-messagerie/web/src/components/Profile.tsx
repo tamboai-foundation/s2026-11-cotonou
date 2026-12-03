@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { accountBridge, videoBridge, ME } from '../lib/bridge'
 import { Avatar, useBridge } from './Home'
 import { PostMiniature } from './VideoFeed'
@@ -10,6 +10,15 @@ export default function Profile({ onLogout, onDeleted }: { onLogout: () => void;
   const [name, setName] = useState(me?.name ?? '')
   const [bio, setBio] = useState(me?.bio ?? '')
   const [saved, setSaved] = useState(false)
+  // Avec TModeler, le profil arrive un instant après l'affichage : on remplit le formulaire à son arrivée.
+  const [rempli, setRempli] = useState(!!me)
+  useEffect(() => {
+    if (me && !rempli) {
+      setName(me.name)
+      setBio(me.bio ?? '')
+      setRempli(true)
+    }
+  }, [me, rempli])
   const input = 'w-full rounded-xl border border-hairline px-4 py-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20'
 
   function save() {
