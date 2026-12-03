@@ -4,20 +4,24 @@ package ai.tambo.foundation.ngoma
 
 import ai.tambo.foundation.ngoma.generated.registerAllTModels
 import ai.tambo.foundation.ngoma.models.Note
-import ai.tambo.tmodeler.ms.ext.filter
-import ai.tambo.tmodeler.ms.ext.lazy
+import ai.tambo.tmodeler.ms.ext.*
+import ai.tambo.tmodeler.scheduler.TGate
 import ai.tambo.tmodeler.tmodelerInit
 import kotlin.js.ExperimentalJsExport
 import kotlin.js.JsExport
 import kotlin.js.JsName
 
 /**
- * Point d'entrée Kotlin/Wasm : seulement l'initialisation de TModeler et un exemple de modèle (Note).
- * Les ids transitent en nombres JS ; le contenu est renvoyé en JSON (String).
+ * Point d'entrée Kotlin/Wasm : initialisation de TModeler et modèle d'exemple (Note).
+ * Les fonctions des trois modules (compte, messagerie, vidéos) sont dans le dossier « pont ».
+ *
+ * Règle Foundation (02/12/2026) : jamais isave, idelete ni aucune fonction TModeler commençant par « i ».
+ * Toute lecture ou écriture passe par TGate.data { … } ; le résultat revient à React par un callback (cb).
  */
 object NGomaCore {
     // Incrémenter pour repartir d'une base vide dans tous les navigateurs.
-    const val DB_VERSION = 2
+    // 3 : ajout du modèle Session (F1-16).
+    const val DB_VERSION = 3
 
     private var ready = false
 
@@ -29,15 +33,24 @@ object NGomaCore {
         return true
     }
 
+    // Correctif demandé par la Foundation : isave() remplacé par save() dans TGate.
+    // Exactement le modèle donné par la Foundation (TGate.data + Note.tms.save).
     fun createNote(title: String, content: String): Double {
-        val note = Note()
-        note.title_ = title
-        note.content_ = content
-        note.isave()
+        TGate.data {
+            val note = Note()
+            note.title_ = title
+            note.content_ = content
+            Note.tms.save(note)
+        }
         return 1.0
     }
 
-    fun noteCount(): Double = Note.tms.with(Note()).lazy().filter().coreBuild().size.toDouble()
+    // Lecture dans TGate.data ; le nombre revient par le callback.
+    fun noteCount(cb: (Double) -> Unit) {
+        TGate.data {
+            cb(Note.tms.all().size.toDouble())
+        }
+    }
 }
 
 @JsExport
@@ -54,4 +67,4 @@ fun ngomaCreateNote(title: String, content: String): Double = NGomaCore.createNo
 
 @JsExport
 @JsName("ngomaNoteCount")
-fun ngomaNoteCount(): Double = NGomaCore.noteCount()
+fun ngomaNoteCount(cb: (Double) -> Unit) = NGomaCore.noteCount(cb)
