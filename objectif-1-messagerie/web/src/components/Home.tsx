@@ -45,17 +45,36 @@ export default function Home({ user, bridge, onLogout, openChatWith, onChatOpene
 
   const current = convs.find((c) => c.id === selected)
 
+  // Avec TModeler, une nouvelle conversation est créée en arrière-plan (createConversation renvoie 0) :
+  // on retient son titre et on l'ouvre dès qu'elle apparaît dans la liste.
+  const [enAttente, setEnAttente] = useState<string | null>(null)
+  useEffect(() => {
+    if (!enAttente) return
+    const creee = convs.find((c) => c.title === enAttente)
+    if (creee) {
+      setSelected(creee.id)
+      setEnAttente(null)
+    }
+  }, [convs, enAttente])
+
+  function ouvrir(title: string) {
+    const id = bridge.createConversation(title)
+    if (id) setSelected(id)
+    else setEnAttente(title)
+  }
+
   // « Écrire un message » depuis l'écran Personnes : ouvre la conversation de cette personne (la crée si besoin).
   useEffect(() => {
     if (!openChatWith) return
     const existing = bridge.conversations().find((c) => c.title === openChatWith)
-    setSelected(existing ? existing.id : bridge.createConversation(openChatWith))
+    if (existing) setSelected(existing.id)
+    else ouvrir(openChatWith)
     onChatOpened?.()
   }, [openChatWith, bridge, onChatOpened])
 
   function newConversation() {
     const title = window.prompt('Nom de la conversation')?.trim()
-    if (title) setSelected(bridge.createConversation(title))
+    if (title) ouvrir(title)
   }
 
   return (
