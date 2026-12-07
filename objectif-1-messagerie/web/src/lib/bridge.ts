@@ -20,7 +20,8 @@ import { AccountBridgeTM } from './tmCompte'
 export const accountBridge: AccountBridge = choisir<AccountBridge>(new AccountBridgeTM(), new AccountBridgeMock())
 
 // --- Groupe B : conversations et messages ---
-export const messagingBridge: MessagingBridge = new MessagingBridgeMock()
+import { MessagingBridgeTM } from './tmMessagerie'
+export const messagingBridge: MessagingBridge = choisir<MessagingBridge>(new MessagingBridgeTM(), new MessagingBridgeMock())
 
 // --- Groupe C : publications et commentaires ---
 export const videoBridge: VideoBridge = new VideoBridgeMock()
