@@ -9,7 +9,7 @@ Statuts : **À trancher** · **Adoptée** · **Remplacée**
 
 | N° | Sujet | Choix retenu | Statut | Date |
 | --- | --- | --- | --- | --- |
-| D1 | Mot de passe | Identifiant seul en M1 (proposition) | À trancher | |
+| D1 | Mot de passe | Identifiant seul en M1 (proposition) | Adoptée | 08/12/2026 |
 | D2 | Conversations de groupe | Gérées dès maintenant (proposition) | À trancher | |
 | D3 | Message supprimé | Mention « Message supprimé » (proposition) | À trancher | |
 | D4 | Compte supprimé | Messages conservés, signés « Utilisateur supprimé » (proposition) | À trancher | |
