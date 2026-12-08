@@ -10,12 +10,12 @@ Statuts : **À trancher** · **Adoptée** · **Remplacée**
 | N° | Sujet | Choix retenu | Statut | Date |
 | --- | --- | --- | --- | --- |
 | D1 | Mot de passe | Identifiant seul en M1 | Adoptée | 08/12/2026 |
-| D2 | Conversations de groupe | Gérées dès maintenant (proposition) | À trancher | |
-| D3 | Message supprimé | Mention « Message supprimé » (proposition) | À trancher | |
-| D4 | Compte supprimé | Messages conservés, signés « Utilisateur supprimé » (proposition) | À trancher | |
-| D5 | Réactions | Une seule par personne et par message (proposition) | À trancher | |
-| D6 | Réponses aux commentaires | Un seul niveau (proposition) | À trancher | |
-| D7 | Taille des médias | Limite à fixer, par exemple 20 Mo par vidéo (proposition) | À trancher | |
+| D2 | Conversations de groupe | Gérées dès maintenant | Adoptée | 08/12/2026 |
+| D3 | Message supprimé | Mention « Message supprimé »  | Adoptée | 08/12/2026 |
+| D4 | Compte supprimé | Messages conservés, signés « Utilisateur supprimé » | Adoptée | 08/12/2026 |
+| D5 | Réactions | Une seule par personne et par message  | Adoptée | 08/12/2026 |
+| D6 | Réponses aux commentaires | Un seul niveau | Adoptée | 08/12/2026 |
+| D7 | Taille des médias | Limite à fixer, par exemple 20 Mo par vidéo | Adoptée | 08/12/2026 |
 | T1 | Dates | Nombre en millisecondes (`IntField`) | Adoptée | 01/12/2026 |
 | T2 | Fichiers | Un seul modèle `Media` partagé | Adoptée | 01/12/2026 |
 | T3 | Choix personnels dans une conversation | Entité `Participation` | Adoptée | 01/12/2026 |
