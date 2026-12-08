@@ -24,7 +24,8 @@ import { MessagingBridgeTM } from './tmMessagerie'
 export const messagingBridge: MessagingBridge = choisir<MessagingBridge>(new MessagingBridgeTM(), new MessagingBridgeMock())
 
 // --- Groupe C : publications et commentaires ---
-export const videoBridge: VideoBridge = new VideoBridgeMock()
+import { VideoBridgeTM } from './tmVideo'
+export const videoBridge: VideoBridge = choisir<VideoBridge>(new VideoBridgeTM(), new VideoBridgeMock())
 
 export * from './types'
 // ME : l'utilisateur connecté (1 avec les mocks, l'identifiant TModeler sinon).
