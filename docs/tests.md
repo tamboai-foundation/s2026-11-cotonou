@@ -1,4 +1,4 @@
-# Fiche de tests — F1-16 (connexion des modèles aux écrans)
+# Fiche de tests — F1-16 (connexion des modèles aux écrans) / 2026
 
 Chaque groupe teste **le module d'un autre groupe** (tests croisés) avec deux comptes, par exemple « awa » et « kofi ».
 Remplir les colonnes « Obtenu » et « Statut » (OK / Bug) ; un bug = une ligne dans incidents.md ou une correction dans une PR.
@@ -43,21 +43,21 @@ Testeurs : module A testé par le groupe C · module B testé par le groupe A ·
 | N° | Action | Résultat attendu | Obtenu | Statut | Testeur | Date |
 | --- | --- | --- | --- | --- | --- | --- |
 | C1 | Publier une légende seule | Publication visible dans le fil | Publication visible dans le fil | OK | Orlando | 08/12/2026 |
-| C2 | Publier une vidéo avec légende | Vidéo lue quand elle est visible dans le fil | | | | |
-| C3 | Publier sans légende ni média | Refusé (bouton « Publier » grisé) | | | | |
+| C2 | Publier une vidéo avec légende | Vidéo lue quand elle est visible dans le fil | Vidéo avec légende  | OK  |stephane_AMAVI | 09/12/2026 |
+| C3 | Publier sans légende ni média | Refusé (bouton « Publier » grisé) | vidéo sans légende | OK  |stephane_AMAVI | 09/12/2026 |
 | C4 | Modifier la légende de sa publication | Légende changée | Légende changée, « modifié » affiché | OK | Orlando | 08/12/2026 |
 | C5 | Kofi essaie de modifier la publication d'Awa | Refusé | Menu ⋮ absent chez Awa | OK | Orlando | 08/12/2026 |
 | C6 | Aimer puis aimer à nouveau | Le j'aime est ajouté puis retiré | Compteur 1 (Kofi) puis 2 (Awa) | OK | Orlando | 08/12/2026 |
 | C7 | Commenter une publication | Commentaire visible, compteur à jour | Compteur de commentaires à 1 | OK | Orlando | 08/12/2026 |
-| C8 | Répondre à un commentaire | Réponse rattachée (décision D6) | | | | |
-| C9 | Modifier, aimer, supprimer son commentaire | Actions possibles sur ses propres commentaires seulement | | | | |
+| C8 | Répondre à un commentaire | Réponse rattachée (décision D6) | réponse donnée sur commentaire | OK  |stephane_AMAVI | 09/12/2026 |
+| C9 | Modifier, aimer, supprimer son commentaire | Actions possibles sur ses propres commentaires seulement | modificatio,suppression et like sur vidéo | OK  |stephane_AMAVI | 09/12/2026 |
 | C10 | Supprimer sa publication | Publication, commentaires et j'aime supprimés | Fil vide après suppression | OK | Orlando | 08/12/2026 |
-| C11 | Ouvrir « Mes vidéos » | Seulement ses propres publications | | | | |
+| C11 | Ouvrir « Mes vidéos » | Seulement ses propres publications | ouverture de mes vidéos | OK  |stephane_AMAVI | 09/12/2026 |
 
 ## Bilan
 
 | Module | Tests | OK | Bugs | Testé par | Date |
 | --- | --- | --- | --- | --- | --- |
-| A | 8 | 6 (+1 N/A) | 0 | Mamadou, Orlando | 03 et 07/12 |
-| B | 12 | 4 | 0 (I14 corrigé) | Orlando | 07–08/12 |
-| C | 11 | 6 | 0 | Orlando | 08/12 |
+| A | 8 | 7 (+1 N/A) | 0 | Mamadou, Orlando | 03 - 07 - 09/12 |
+| B | 12 | 12 | 0 (I14 corrigé) | Orlando , Ezéchiel| 07 – 08 - 09/12 |
+| C | 11 | 11 | 0 | Orlando, stephane_AMAVI | 08 - 09/12 |
