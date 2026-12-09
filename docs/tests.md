@@ -22,20 +22,21 @@ Testeurs : module A testé par le groupe C · module B testé par le groupe A ·
 
 ## Module B — Conversations et messages
 
+
 | N° | Action | Résultat attendu | Obtenu | Statut | Testeur | Date |
-| --- | --- | --- | --- | --- | --- | --- |
-| B1 | Awa envoie un message à Kofi | Message visible chez les deux | Message de Kofi visible chez Awa | OK | Orlando | 08/12/2026 |
-| B2 | Kofi répond en citant le message | La réponse affiche le message cité | | | | |
-| B3 | Awa modifie son message | Texte changé, mention « modifié » | « modifié » affiché | OK | Orlando | 07/12/2026 |
-| B4 | Kofi essaie de modifier un message d'Awa | Refusé | | | | |
-| B5 | Awa supprime son message | « Message supprimé » affiché (décision D3) | « Message supprimé » chez Kofi et chez Awa | OK | Orlando | 08/12/2026 |
-| B6 | Kofi réagit 👍 puis ❤️ au même message | Une seule réaction, la dernière (décision D5) | | | | |
-| B7 | Envoyer un fichier en pièce jointe | « 📎 nom du fichier » affiché (décision D7) | | | | |
-| B8 | Envoyer un message vide sans pièce jointe | Refusé | | | | |
-| B9 | Awa épingle la conversation | Épinglée chez Awa, pas chez Kofi | | | | |
-| B10 | Awa archive la conversation | Filtre « Archivées » chez Awa seulement | | | | |
-| B11 | Kofi reçoit un message non lu | Badge et filtre « Non lues » ; disparaît après lecture | Badge 1 chez Awa, dernier message affiché (après correctif I14) | OK | Orlando | 08/12/2026 |
-| B12 | Rechercher une conversation par nom | Conversation trouvée | | | | |
+| :--- | :--- | :--- | :--- | :---: | :--- | :---: |
+| B1 | Awa envoie un message à Kofi | Message visible chez les deux | Message d'Awa visible chez les deux | OK | Orlando | 08/12/2026 |
+| B2 | Kofi répond en citant le message | La réponse affiche le message cité | Conforme à l'attendu | OK | Ezechiel | 09/12/2026 |
+| B3 | Awa modifie son message | Texte changé, mention « modifié » | Texte changé et mention « modifié » affichée | OK | Orlando | 08/12/2026 |
+| B4 | Kofi essaie de modifier un message d'Awa | Refusé | Modification refusée | OK | Ezechiel | 09/12/2026 |
+| B5 | Awa supprime son message | « Message supprimé » affiché (décision D3) | « Message supprimé » affiché chez Kofi et Awa | OK | Orlando | 08/12/2026 |
+| B6 | Kofi réagit 👍 puis ❤️ au même message | Une seule réaction, la dernière (décision D5) | Conforme à l'attendu | OK | Ezechiel | 09/12/2026 |
+| B7 | Envoyer un fichier en pièce jointe | « 📎 nom du fichier » affiché (décision D7) | Conforme à l'attendu | OK | Ezechiel | 09/12/2026 |
+| B8 | Envoyer un message vide sans pièce jointe | Refusé | Envoi refusé | OK | Ezechiel | 09/12/2026 |
+| B9 | Awa épingle la conversation | Épinglée chez Awa, pas chez Kofi | Conforme à l'attendu | OK | Ezechiel | 09/12/2026 |
+| B10 | Awa archive la conversation | Filtre « Archivées » chez Awa seulement | Conforme à l'attendu | OK | Ezechiel | 09/12/2026 |
+| B11 | Kofi reçoit un message non lu | Badge et filtre « Non lues » ; disparaît après lecture | Badge 1 chez Kofi, disparaît après lecture (après correctif I14) | OK | Orlando | 08/12/2026 |
+| B12 | Rechercher une conversation par nom | Conversation trouvée | Conforme à l'attendu | OK | Ezechiel | 09/12/2026 |
 
 ## Module C — Publications et interactions
 
