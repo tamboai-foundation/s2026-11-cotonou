@@ -18,7 +18,7 @@ Testeurs : module A testé par le groupe C · module B testé par le groupe A ·
 | A5 | Rechercher « kofi » dans Personnes | Kofi apparaît | Comptes de test listés, recherche filtrée | OK | Mamadou HAIDARA | 03/12/2026 |
 | A6 | Ouvrir le profil de Kofi puis « écrire un message » | Une conversation s'ouvre avec Kofi | Conversation Kofi ↔ Awa ouverte depuis Personnes | OK | Orlando | 07/12/2026 |
 | A7 | Ajouter une photo de profil | Hors périmètre : l'écran Profil n'a pas de champ photo | N/A | N/A | — | — |
-| A8 | Supprimer son compte | Compte supprimé ; règles de la décision D4 respectées | | | | |
+| A8 | Supprimer son compte | Compte supprimé ; règles de la décision D4 respectées | Compte supprimé | OK | Mamadou Haidara | 09/12/2026 |
 
 ## Module B — Conversations et messages
 
