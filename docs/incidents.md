@@ -8,7 +8,7 @@ Chaque problème rencontré, sa cause et sa solution. Avant de demander de l'aid
 | I2 | 30/11/2026 | README racine vu comme « binaire » par Git | Résolu |
 | I3 | 30/11/2026 | Avertissement npm sur les scripts d'installation d'esbuild | Sans effet |
 | I4 | 01/12/2026 | Conflit entre deux PR de Test Git | Résolu |
-| I5 | 01/12/2026 | npm bloqué sur un poste (antivirus suspecté) | Résolu |
+| I5 | 01/12/2026 | npm run core:build échoue avec le message FAILURE: Build failed with an exception. | Résolu |
 | I6 | 02/12/2026 | Branche de Test Git trop ancienne : conflit impossible (PR #8) | Résolu |
 | I7 | 02/12/2026 | Mauvais nom dans un message de commit après fusion | Accepté |
 | I8 | 02/12/2026 | Ligne ajoutée au README du dossier web au lieu du README racine | Résolu |
@@ -53,7 +53,8 @@ Chaque problème rencontré, sa cause et sa solution. Avant de demander de l'aid
 ### I5 — npm bloqué sur un poste
 - **Symptôme** : npm ne s'installe pas ou ne s'exécute pas correctement (poste de Mamadou HAIDARA).
 - **Pistes** : antivirus qui bloque npm, mauvais dossier (`objectif-1-messagerie\web`), clonage incomplet.
-- **Solution** : … (à compléter)
+- **Solution** : À REMPLIR PAR MAMADOU (ce qui a débloqué npm sur son poste, en une phrase)
+- **Leçon** : À REMPLIR PAR MAMADOU
 
 ### I6 — Branche de Test Git trop ancienne
 - **Symptôme** : la PR #8 affichait un README vide dans l'éditeur de conflits.
