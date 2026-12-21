@@ -1,6 +1,6 @@
 # Conception du SI NGoma (F1-15)
 
-NGoma repose sur **10 entités** réparties en trois modules. L'Utilisateur (auteur de tout) et le Média (partagé entre messages, publications et profils) relient les trois modules.
+NGoma repose sur **11 entités** réparties en trois modules. L'Utilisateur (auteur de tout) et le Média (partagé entre messages, publications et profils) relient les trois modules.
 
 ## Module 1 — Utilisateurs et médias (groupe A)
 
@@ -8,6 +8,7 @@ NGoma repose sur **10 entités** réparties en trois modules. L'Utilisateur (aut
 | --- | --- | --- |
 | Utilisateur | identifiant (unique), nom, description, creeLe | photoProfil → Média (facultatif) |
 | Média | fichier, type (photo / video / fichier), nomFichier, creeLe | proprietaire → Utilisateur |
+| Session | ouverteLe | utilisateur → Utilisateur (une seule ligne au plus : l'utilisateur connecté sur ce navigateur) |
 
 ## Module 2 — Conversations et messages (groupe B)
 
@@ -34,6 +35,7 @@ NGoma repose sur **10 entités** réparties en trois modules. L'Utilisateur (aut
 | Entité | Créer | Modifier | Supprimer |
 | --- | --- | --- | --- |
 | Utilisateur | à l'inscription | soi-même : nom, description, photo | soi-même |
+| Session | à la connexion | — | à la déconnexion |
 | Participation | à la création de la conversation | soi-même : épingler, sourdine, archiver, lu | soi-même (quitter) |
 | Message | un participant | l'auteur : le texte | l'auteur : devient « Message supprimé » |
 | Réaction | un participant, une par message | l'auteur : change d'emoji | l'auteur |
@@ -51,4 +53,5 @@ NGoma repose sur **10 entités** réparties en trois modules. L'Utilisateur (aut
 - Tous les champs texte et booléens ont un `.default(...)`, obligatoire sur le web (Wasm).
 - Les relations facultatives se lisent après `champ.available()`.
 - Un seul modèle `Media` pour tous les fichiers, conformément à la doc (§14).
-- `DB_VERSION` passe à 2 dans `NGomaCore.kt` : la base locale repart de zéro avec les nouveaux modèles.
+- `DB_VERSION` passe à 3 dans `NGomaCore.kt` (décision T6, ajout du modèle `Session`) : la base locale repart de zéro avec les nouveaux modèles.
+- Le modèle `Session` garde l'utilisateur connecté après un rechargement : la doc TModeler (§7) demande que tout ce qui doit survivre soit un modèle, jamais du localStorage écrit à la main.
