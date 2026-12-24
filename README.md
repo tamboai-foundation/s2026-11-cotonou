@@ -30,3 +30,4 @@ Posez vos questions à votre Team Lead, puis à la formation (contact@tamboai.co
 - Test Git : Anderson OUATTARA
 - Test Git : David TJOMB
 - Test Git : Abdoul Karim Osseni
+- Test Git : Oumar VELLE
